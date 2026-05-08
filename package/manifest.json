@@ -2,7 +2,7 @@
 	"sap.package": {
 		"id": "ns.ku_loket",
 		"packageVersion": {
-			"version": "1.1.6",
+			"version": "1.1.9",
 			"upgradeNotification": "all"
 		},
 		"i18n": "i18n/i18n.properties",
@@ -46,7 +46,7 @@
 						"subTitle": "{{CARD_SUBTITLE}}",
 						"i18n": "i18n/i18n.properties",
 						"artifactVersion": {
-							"version": "1.0.0"
+							"version": "1.0.1"
 						}
 					}
 				},
@@ -106,7 +106,7 @@
 									"title": "{{CARD_TITLE}}",
 									"subTitle": "{{CARD_SUBTITLE}}",
 									"applicationVersion": {
-										"version": "1.0.0"
+										"version": "1.0.1"
 									},
 									"i18n": "i18n/i18n.properties"
 								},
@@ -114,39 +114,8 @@
 									"technology": "UI5"
 								},
 								"sap.card": {
-									"type": "Table",
+									"type": "Component",
 									"designtime": "dt/configuration",
-									"configuration": {
-										"filters": {
-											"year": {
-												"value": "y2025_2026",
-												"type": "Select",
-												"label": "{{FILTER_YEAR_LABEL}}",
-												"data": {
-													"json": [
-														{
-															"key": "y2025_2026",
-															"title": "2025-2026"
-														},
-														{
-															"key": "y2024_2025",
-															"title": "2024-2025"
-														},
-														{
-															"key": "y2023_2024",
-															"title": "2023-2024"
-														}
-													]
-												},
-												"item": {
-													"template": {
-														"key": "{key}",
-														"title": "{title}"
-													}
-												}
-											}
-										}
-									},
 									"header": {
 										"icon": {
 											"src": "sap-icon://education",
@@ -159,54 +128,23 @@
 											"text": "{{HEADER_STATUS}}"
 										}
 									},
-									"data": {
-										"request": {
-											"url": ".dist/data/{filters>/year/value}.json"
+									"content": {
+										"minHeight": "24rem"
+									}
+								},
+								"sap.ui5": {
+									"dependencies": {
+										"minUI5Version": "1.120.0",
+										"libs": {
+											"sap.m": {},
+											"sap.ui.core": {}
 										}
 									},
-									"content": {
-										"maxItems": 20,
-										"row": {
-											"highlight": "{= ${result} === '' ? 'None' : parseInt(${result}) >= 12 ? 'Success' : parseInt(${result}) >= 10 ? 'Warning' : 'Error'}",
-											"columns": [
-												{
-													"title": "{{COL_SUBJECT}}",
-													"value": "{subject}",
-													"identifier": true,
-													"width": "40%"
-												},
-												{
-													"title": "{{COL_RESULT}}",
-													"value": "{result}",
-													"hAlign": "Center",
-													"width": "12%"
-												},
-												{
-													"title": "{{COL_DATE}}",
-													"value": "{date}",
-													"hAlign": "Center",
-													"width": "15%"
-												},
-												{
-													"title": "{{COL_SP}}",
-													"value": "{sp}",
-													"hAlign": "Center",
-													"width": "10%"
-												},
-												{
-													"title": "{{COL_ATTEMPT}}",
-													"value": "{attempt}",
-													"hAlign": "Center",
-													"width": "10%"
-												},
-												{
-													"title": "{{COL_RETRIEVED}}",
-													"value": "{retrieved}",
-													"hAlign": "Center",
-													"width": "13%"
-												}
-											]
-										}
+									"rootView": {
+										"viewName": "view.Main",
+										"type": "XML",
+										"async": true,
+										"id": "main"
 									}
 								}
 							},
@@ -222,14 +160,7 @@
 						"textDictionary": {
 							"CARD_TITLE": "Mijn Resultaten",
 							"CARD_SUBTITLE": "Bachelor Electronica-ICT (Sint-Katelijne-Waver)",
-							"HEADER_STATUS": "vakken",
-							"FILTER_YEAR_LABEL": "Academiejaar",
-							"COL_SUBJECT": "Opleiding / Onderwerp",
-							"COL_RESULT": "Resultaat",
-							"COL_DATE": "Datum",
-							"COL_SP": "SP",
-							"COL_ATTEMPT": "Poging",
-							"COL_RETRIEVED": "Keer opgehaald"
+							"HEADER_STATUS": "vakken"
 						}
 					},
 					{
@@ -237,14 +168,7 @@
 						"textDictionary": {
 							"CARD_TITLE": "My Results",
 							"CARD_SUBTITLE": "Bachelor Electronics-ICT (Sint-Katelijne-Waver)",
-							"HEADER_STATUS": "courses",
-							"FILTER_YEAR_LABEL": "Academic Year",
-							"COL_SUBJECT": "Course / Subject",
-							"COL_RESULT": "Result",
-							"COL_DATE": "Date",
-							"COL_SP": "Credits",
-							"COL_ATTEMPT": "Attempt",
-							"COL_RETRIEVED": "Times Retrieved"
+							"HEADER_STATUS": "courses"
 						}
 					}
 				]

@@ -15,13 +15,11 @@
                 "label": "Card Subtitle",
                 "defaultValue": "{{CARD_SUBTITLE}}"
             },
-            "maxItems": {
-                "manifestpath": "/sap.card/content/maxItems",
-                "type": "integer",
-                "label": "Maximum Rows Shown",
-                "defaultValue": 12,
-                "min": 1,
-                "max": 50
+            "contentMinHeight": {
+                "manifestpath": "/sap.card/content/minHeight",
+                "type": "string",
+                "label": "Minimum Content Height",
+                "defaultValue": "24rem"
             },
             "iconSrc": {
                 "manifestpath": "/sap.card/header/icon/src",
